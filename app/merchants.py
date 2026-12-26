@@ -23,3 +23,14 @@ def filter_merchants(
         if m.status == status and (city is None or m.city.lower() == city.lower())
     ]
     return sorted(results, key=lambda m: m.name)
+
+
+def search_merchants_by_name(merchants: list[Merchant], query: str) -> list[Merchant]:
+    """Case-insensitive substring search over merchant names."""
+    needle = query.strip().lower()
+    if not needle:
+        return []
+    return sorted(
+        [m for m in merchants if needle in m.name.lower()],
+        key=lambda m: m.name,
+    )
