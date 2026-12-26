@@ -15,3 +15,7 @@ def test_settlement_batch_aggregates_per_merchant() -> None:
     assert batch["m1"].total_fees_paise == 278
     assert batch["m1"].net_payout_paise == 22_833
     assert batch["m2"].gross_paise == 1_000
+
+
+def test_settlement_batch_empty() -> None:
+    assert build_settlement_batch([]) == {}
