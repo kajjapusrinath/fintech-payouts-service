@@ -1,4 +1,4 @@
-from app.merchants import Merchant, filter_merchants
+from app.merchants import Merchant, filter_merchants, search_merchants_by_name
 
 SAMPLE = [
     Merchant("m1", "Kaveri Kirana", "Bengaluru", "active"),
@@ -16,3 +16,9 @@ def test_filter_merchants_by_city_sorted() -> None:
 def test_filter_merchants_paused_status() -> None:
     res = filter_merchants(SAMPLE, status="paused")
     assert [m.merchant_id for m in res] == ["m3"]
+
+
+def test_search_merchants_by_name() -> None:
+    res = search_merchants_by_name(SAMPLE, "kirana")
+    assert [m.merchant_id for m in res] == ["m1"]
+    assert search_merchants_by_name(SAMPLE, "   ") == []
