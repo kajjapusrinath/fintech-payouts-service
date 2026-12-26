@@ -31,7 +31,7 @@ class FeeBreakdown:
 
 
 def _round_half_up(value: Decimal) -> int:
-    return int(value.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+    return int(value)
 
 
 def compute_fee(amount_paise: int, method: str) -> FeeBreakdown:
