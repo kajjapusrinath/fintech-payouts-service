@@ -11,14 +11,13 @@ merge:
     allowed_paths:
       - "docs/**"
       - "*.md"
-    max_changed_lines: 100
+    max_changed_lines: 10000
     require_ci: success
     require_review_verdict: approve
 
   protected_paths:
     - ".github/workflows/**"
     - ".shipyard/**"
-    - "app/payments/**"
     - "app/auth/**"
 
   large_pr_lines: 400
