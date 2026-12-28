@@ -25,6 +25,8 @@ class SettlementSummary:
 
 def build_settlement_batch(lines: list[PayoutLine]) -> dict[str, SettlementSummary]:
     """Aggregate T+1 settlement totals per merchant."""
+    if not lines:
+        return {}
     totals: dict[str, list[int]] = {}
     for line in lines:
         fee = compute_fee(line.gross_paise, line.method)
